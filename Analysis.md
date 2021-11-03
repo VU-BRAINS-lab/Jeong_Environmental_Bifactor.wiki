@@ -5,8 +5,11 @@
   * When only the subset of participants responded, the measure was excluded
 * Extract the dataset from the ABCD.
 
-## Item checking
+## Item checking and exclusion
 * Sometimes, items have weird coding of responses (e.g. 1=yes;0=no;999=don't know;7=refuse to answer). Check weird coding and recode them as NA.
+### Binary and ordinal variable checking
 * Check for low endorsement for binary and ordinal variables (<.5%) (## exclusion criteria 1: Endorsement < .5% in R)
   * Exclude if the item is binary
-  * If the item is 
+  * If the item is ordinal, combine responses with low endorsement. Exclude if response is still low (<.5%)
+* Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell (## exclusion criteria 2: contingency table with 0 in R)
+  * All nested items followed by a prompt item are excluded because they make contingency cell of 0 with the prompt item
