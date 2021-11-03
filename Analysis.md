@@ -14,7 +14,7 @@
 * Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell (## exclusion criteria 2: contingency table with 0 in R)
   * All nested items followed by a prompt item are excluded because they make contingency cell of 0 with the prompt item
 ### Continuous variables
-The main problem with continuous variables that can arise once in moved to Mplus for factor analysis is that if the variance is high, factor analyses may not run. Before checking for variance, log-transforming highly skewed variables will lower the variance
+Once moved to Mplus for factor analysis, the main problem with continuous variables that can arise is that if an item's variance is high, factor analyses may not run. Before checking for variance, log-transforming highly skewed variables will lower the variance
 * Check skewness of continuous items in R through 
   * Histogram
   * Double checking with skewness function 
