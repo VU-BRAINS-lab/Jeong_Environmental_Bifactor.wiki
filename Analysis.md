@@ -15,7 +15,7 @@
   * All nested items followed by a prompt item are excluded because they make contingency cell of 0 with the prompt item
 ### Continuous variables
 Once moved to Mplus for factor analysis, the main problem with continuous variables that can arise is that if an item's variance is high, factor analyses may not run. Before checking for variance, log-transforming highly skewed variables will lower the variance
-* Check skewness of continuous items in R through 
+* Check skewness of continuous items on R through 
   * Histogram
   * Double checking with skewness function 
 * Log transform skewed items
@@ -24,4 +24,6 @@ Once moved to Mplus for factor analysis, the main problem with continuous variab
 * For non-skewed items with high variance, adjust the variance (e.g., dividing by 100)
 
 ## Checking Correlation and Doublets on R
-Pairs of items with high correlation and 
+Pairs of items with high correlation or high inter-item correlation can cause redundancy in factor analysis. We used _r_ > .9 and ICLUST scores > .85 as criterion for high correlation.
+* Check for correlation > .9 or < -.9 for every pair of items on R. For the identified pairs, retain a variable with more spread in response or greater representativeness.
+* Run ICLUST to identify doublets (i.e., two redundant items forming cluster). For the identified pairs of doublets with ICLUST scores > .85, retain a variable with more spread in response or greater representativeness
