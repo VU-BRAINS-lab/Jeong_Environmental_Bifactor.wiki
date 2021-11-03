@@ -4,4 +4,9 @@
   * When the same measure was administered to both parents and children, parental responses were selected
   * When only the subset of participants responded, the measure was excluded
 * Extract the dataset from the ABCD.
+
+## Item checking
 * Sometimes, items have weird coding of responses (e.g. 1=yes;0=no;999=don't know;7=refuse to answer). Check weird coding and recode them as NA.
+* Check for low endorsement for binary and ordinal variables (<.5%) (## exclusion criteria 1: Endorsement < .5% in R)
+  * Exclude if the item is binary
+  * If the item is 
