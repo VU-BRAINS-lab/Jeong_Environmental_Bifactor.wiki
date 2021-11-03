@@ -31,3 +31,4 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 # Exploratory Structural Equation Modeling (ESEM)
 * Once you have the final list of items ready to go through the exploratory analysis, check scree plot on R to determine the number of factors that can be extracted from the final items by looking for the elbow (## scree plot to check number of factors ## in R)
 * 
+/Users/heejung/Box Sync/Research/ABCD/2nd Project/Analysis/esem_data_mwacs_doubletupdated_extended/ABCD_ESEM.inp
