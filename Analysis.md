@@ -5,7 +5,7 @@
   * When only the subset of participants responded, the measure was excluded
 * Extract the dataset from the ABCD.
 
-## Item checking and exclusion on R
+## Item Checking and Adjustment on R
 * Sometimes, items have weird coding of responses (e.g. 1=yes;0=no;999=don't know;7=refuse to answer). Check weird coding and recode them as NA.
 ### Binary and ordinal variables
 * Check for low endorsement for binary and ordinal variables (<.5%) (## exclusion criteria 1: Endorsement < .5% in R)
@@ -18,4 +18,10 @@ The main problem with continuous variables that can arise once in moved to Mplus
 * Check skewness of continuous items in R through 
   * Histogram
   * Double checking with skewness function 
-* Log transform 
+* Log transform skewed items
+  * For negatively skewed items, need to reverse the score first before log transformation (make a note on these items because the direction will be changed for interpretation in the factor analysis)
+  * Add 1 for all variables before log transformation because log(0) will cause error
+* For non-skewed items with high variance, adjust the variance (e.g., dividing by 100)
+
+## Checking Correlation and Doublets on R
+Pairs of items with high correlation and 
