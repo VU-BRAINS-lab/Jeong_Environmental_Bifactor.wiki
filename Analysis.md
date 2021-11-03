@@ -27,3 +27,7 @@ Once moved to Mplus for factor analysis, the main problem with continuous variab
 Pairs of items with high correlation or high inter-item correlation can cause redundancy in factor analysis. We used _r_ > .9 and ICLUST scores > .85 as criterion for high correlation.
 * Check for correlation > .9 or < -.9 for every pair of items on R. For the identified pairs, retain a variable with more spread in response or greater representativeness.
 * Run ICLUST to identify doublets (i.e., two redundant items forming cluster). For the identified pairs of doublets with ICLUST scores > .85, retain a variable with more spread in response or greater representativeness
+
+# Exploratory Structural Equation Modeling (ESEM)
+* Once you have the final list of items ready to go through the exploratory analysis, check scree plot on R to determine the number of factors that can be extracted from the final items by looking for the elbow (## scree plot to check number of factors ## in R)
+* 
