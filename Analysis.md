@@ -31,5 +31,9 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 
 # Exploratory Structural Equation Modeling (ESEM)
 * Once you have the final list of items ready to go through the exploratory analysis, check scree plot on R to determine the number of factors that can be extracted from the final items by looking for the elbow (## scree plot to check number of factors ## in R)
+* Randomly select participants to run for ESEM analysis in R (# randomly select 9000 samples for ESEM)
+* ## save .dat for Mplus running ##
 * In Mplus, use [Environmental_Bifactor_ESEM.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_ESEM.inp) to run ESEM
   * Modify the number of factors as obtained by the scree plot with the command "Model: f1-f(number of factors given by the scree plot)".
+
+# Bifactor Modeling 
