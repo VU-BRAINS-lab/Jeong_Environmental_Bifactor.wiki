@@ -35,5 +35,11 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 * ## save .dat for Mplus running ##
 * In Mplus, use [Environmental_Bifactor_ESEM.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_ESEM.inp) to run ESEM
   * Modify the number of factors as obtained by the scree plot with the command "Model: f1-f(number of factors given by the scree plot)".
+* In the output, under STANDARDIZED MODEL RESULTS, standardized loadings of all items on each factor are available. Variables with a loading of ≥ ± 0.4 are retained for confirmatory bifactor analysis. If a variable loaded onto multiple factors with a loading ≥ 0.40, then the variable was assigned to the factor with the higher loading.
 
 # Bifactor Modeling 
+* In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor
+  * General factor is defined by all items with standardized loadings ≥ 0.4 as well as specific factors obtained through ESEM.
+
+# Structural Equation Modeling (SEM) with Brain Structures
+* In Mplus, use [Environmental_Bifactor_SEMAnalysisVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness
