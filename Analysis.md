@@ -15,7 +15,7 @@
 * Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell (## exclusion criteria 2: contingency table with 0 in R)
   * All nested items followed by a prompt item are excluded because they make contingency cell of 0 with the prompt item
 ### Continuous variables
-Once moved to Mplus, factor analyses may not run if an item's variance is high which can happen with continuous variables with high variance.  Before adjusting variance, log-transforming highly skewed variables will lower the variance. The purpose of log-transformation is to pull in the extreme values toward the mean so they have less influence.
+Once moved to Mplus, factor analyses may not run if an item's variance is high which can happen with continuous variables with big ranges. Before adjusting variance, log-transforming highly skewed variables will lower the variance (log-transformation will pull in the extreme values toward the mean so outliers have less influence).
 * Check skewness of continuous items on R through 
   * Histogram
   * Double checking with skewness function 
@@ -30,16 +30,17 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 * Run ICLUST to identify doublets (i.e., two redundant items forming cluster). For the identified pairs of doublets with ICLUST scores > .85, retain a variable with more spread in response or greater representativeness
 
 # Exploratory Structural Equation Modeling (ESEM)
-* Once you have the final list of items ready to go through the exploratory analysis, check scree plot on R to determine the number of factors that can be extracted from the final items by looking for the elbow (## scree plot to check number of factors)
+* Once you have the final list of items ready to go through the exploratory analysis, check scree plot on R to determine the number of factors that can be extracted from the final items by looking for the elbow (i.e. where the eigenvalues seem to level off. Select the factors to the left of the elbow) (## scree plot to check number of factors)
 * Randomly select participants to run for ESEM analysis in R (# randomly select 9000 samples for ESEM)
-* ## save .dat for Mplus running ##
+* Save as .dat for Mplus running
 * In Mplus, use [Environmental_Bifactor_ESEM.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_ESEM.inp) to run ESEM
-  * In the command, "Model: f1-f4", you can change the number of factors as obtained by the scree plot. (e.g., f1-f2, f1-f3)
-* In the output, under STANDARDIZED MODEL RESULTS, standardized loadings of all items on each factor are available. Variables with a loading of ≥ ± 0.4 are retained for confirmatory bifactor analysis. If a variable loaded onto multiple factors with a loading ≥ 0.40, then the variable was assigned to the factor with the higher loading.
+  * In the command, "Model: f1-f4", you can change the number of factors as obtained from the scree plot. (e.g., f1-f2, f1-f3)
+* In the output, under STANDARDIZED MODEL RESULTS, standardized loadings of all items on each factor are available. Variables with a loading of ≥ ± 0.4 are retained for confirmatory bifactor analysis. If a variable loaded onto multiple factors with a loading ≥ 0.40, then the variable is assigned to a factor with higher loading.
 
 # Bifactor Modeling 
 * In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor
-  * General factor is defined by all items with standardized loadings ≥ 0.4 as well as specific factors obtained through ESEM.
+  * General factor is defined by all items with standardized loadings ≥ 0.4. 
+  * Specific factors are defined by items loaded on each specific factor by ≥ 0.4.
 * The main thing to look for in bifactor results are fit indices. If fit indices are poor, it means the model could have been misidentified. The easiest way to improve model fits is to rely on modification index by calling mod(all) in the output to see which commands will increase model fits. However, there needs to be justification for using the suggestion by modification index. Refrain from letting too many residuals to correlate because that will improve any model fits. Less than 2 residual correlation is acceptable if there is justification for that. 
 * Model fit criteria (cut-off for good fits)
   * Chi-square: p-value greater than .05
