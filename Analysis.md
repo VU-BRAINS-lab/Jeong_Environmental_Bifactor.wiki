@@ -48,7 +48,7 @@ Pairs of items with high correlation or high inter-item correlation can cause re
   * TLI ≥ .90
   * RMSEA ≤ .06
   * SRMR ≤ .08
-_Note_ With large sample size, it is unlikely to achieve good fit for chi-square. TLI goes with CFI. So we only reported CFI, RMSEA, and SRMR for the paper.
+  * _Note_ With large sample size, it is unlikely to achieve good fit for chi-square. TLI goes with CFI. So we only reported CFI, RMSEA, and SRMR for the paper.
 
 # Structural Equation Modeling (SEM) with Brain Structures
 * In Mplus, use [Environmental_Bifactor_SEMAnalys33isVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness
