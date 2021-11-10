@@ -40,9 +40,15 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 # Bifactor Modeling 
 * In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor
   * General factor is defined by all items with standardized loadings ≥ 0.4 as well as specific factors obtained through ESEM.
-
+* The main thing to look for in bifactor results are fit indices. If fit indices are poor, it means the model could have been misidentified. The easiest way to improve model fits is to In that case, call for modification index (call mod(all) in the output section) to see if 
+* Model fit criteria (cut-off for good fits)
+  * Chi-square: p-value greater than .05
+  * CFI: greater than or equal to .90
+  * TLI: greater than or equal to .90
+  * RMSEA: less than or equal to .06
+  * SRMR: less than or equal to .08
 # Structural Equation Modeling (SEM) with Brain Structures
-* In Mplus, use [Environmental_Bifactor_SEMAnalysisVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness
+* In Mplus, use [Environmental_Bifactor_SEMAnalys33isVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness
 
 # Structural Equation Modeling (SEM) with Psychopathology factors
 * In Mplus, use [Environmental_Bifactor_SEM_with_PsychBifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEM_with_PsychBifactor.inp) to run SEM with Psychopathology factors
