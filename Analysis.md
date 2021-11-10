@@ -41,13 +41,14 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 * In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor
   * General factor is defined by all items with standardized loadings ≥ 0.4. 
   * Specific factors are defined by items loaded on each specific factor by ≥ 0.4.
-* The main thing to look for in bifactor results are fit indices. If fit indices are poor, it means the model could have been misidentified. The easiest way to improve model fits is to rely on modification index by calling mod(all) in the output to see which commands will increase model fits. However, there needs to be justification for using the suggestion by modification index. Refrain from letting too many residuals to correlate because that will improve any model fits. Less than 2 residual correlation is acceptable if there is justification for that. 
-* Model fit criteria (cut-off for good fits)
-  * Chi-square: p-value greater than .05
-  * CFI: greater than or equal to .90
-  * TLI: greater than or equal to .90
-  * RMSEA: less than or equal to .06
-  * SRMR: less than or equal to .08
+* The main thing to look for in bifactor results are fit indices. If fit indices are poor, it means the model could have been misidentified. The easiest way to improve model fits is to look for modification index in Mplus. Adding mod(all) in the output syntax will give modification indices which are commands you can add in the model to improve fit indices. However, there needs to be justification for using modification index. We can allow some residuals to correlate given that some nuisance covariance might not have been caught in previous steps. However, letting enough number of correlated residuals will improve any model fit. In this regard, maximum of 2 residual correlation is acceptable given justification can be made. 
+* Model fit criteria
+  * Chi-square ≥ .05
+  * CFI ≥ .90
+  * TLI ≥ .90
+  * RMSEA ≤ .06
+  * SRMR ≤ .08
+  * _Note_ With large sample size, it is unlikely to achieve good fit for chi-square. TLI goes with CFI. So we only reported CFI, RMSEA, and SRMR for the paper.
 
 # Structural Equation Modeling (SEM) with Brain Structures
 * In Mplus, use [Environmental_Bifactor_SEMAnalys33isVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness
