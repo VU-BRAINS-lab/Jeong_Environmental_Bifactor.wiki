@@ -30,11 +30,11 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 * Run ICLUST to identify doublets (i.e., two redundant items forming cluster). For the identified pairs of doublets with ICLUST scores > .85, retain a variable with more spread in response or greater representativeness
 
 # Exploratory Structural Equation Modeling (ESEM)
-* Once you have the final list of items ready to go through the exploratory analysis, check scree plot on R to determine the number of factors that can be extracted from the final items by looking for the elbow (## scree plot to check number of factors ## in R)
+* Once you have the final list of items ready to go through the exploratory analysis, check scree plot on R to determine the number of factors that can be extracted from the final items by looking for the elbow (## scree plot to check number of factors)
 * Randomly select participants to run for ESEM analysis in R (# randomly select 9000 samples for ESEM)
 * ## save .dat for Mplus running ##
 * In Mplus, use [Environmental_Bifactor_ESEM.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_ESEM.inp) to run ESEM
-  * Modify the number of factors as obtained by the scree plot with the command "Model: f1-f(number of factors given by the scree plot)".
+  * In the command, "Model: f1-f4", you can change the number of factors as obtained by the scree plot. (e.g., f1-f2, f1-f3)
 * In the output, under STANDARDIZED MODEL RESULTS, standardized loadings of all items on each factor are available. Variables with a loading of ≥ ± 0.4 are retained for confirmatory bifactor analysis. If a variable loaded onto multiple factors with a loading ≥ 0.40, then the variable was assigned to the factor with the higher loading.
 
 # Bifactor Modeling 
