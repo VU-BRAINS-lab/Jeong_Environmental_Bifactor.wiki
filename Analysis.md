@@ -21,7 +21,7 @@ Once moved to Mplus, factor analyses may not run if an item's variance is high w
   * Double checking with skewness function 
 * Log transform skewed items
   * For negatively skewed items, need to reverse the score first before log transformation. Without reversing, log-transformation will pull in the mode toward the intermediate values without affecting the outliers, thereby worsening skew. Make a note on these items because the direction will be changed for interpretation in the factor analysis.
-  * Add 1 for all variables before log transformation because log(0) will cause error
+  * For variables of which the lowest value is 0, add 1 before log transformation because log(0) will cause error
 * For non-skewed items with high variance, adjust the variance (e.g., dividing by 100)
 
 ## Checking Correlation and Doublets on R
