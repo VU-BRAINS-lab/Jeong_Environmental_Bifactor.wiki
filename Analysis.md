@@ -1,13 +1,13 @@
 # Item Selection and Adjustment
 ##  Item Selection
-* There is a vast number of questionnaires available on the ABCD datasets related to stressors. We first narrowed down the questionnaires based on the review paper (Hoffman, E. A., Clark, D. B., Orendain, N., Hudziak, J., Squeglia, L. M., & Dowling, G. J. (2019). Stress exposures, neurodevelopment and health measures in the ABCD study. Neurobiology of stress) and added as needed by going through all questionnaires.
+* There is a vast number of questionnaires available on the ABCD datasets related to stressors. We first narrowed down the questionnaires based on the review paper (Hoffman, E. A., Clark, D. B., Orendain, N., Hudziak, J., Squeglia, L. M., & Dowling, G. J. (2019). Stress exposures, neurodevelopment and health measures in the ABCD study. _Neurobiology of stress_) and added as needed by going through all questionnaires.
 * Once a list of questionnaires is prepared, check the number of responses through DEAP (https://deap.nimhda.org/) to see if questionnaires have dataset for roughly the full sample. Better to check at the questionnaire level, rather than at the item level because the number of responses are roughly same for items within one questionnaire
   * When the same measure was administered to both parents and children, parental responses were selected
   * When only the subset of participants responded, the measure was excluded
 * Extract the dataset from the ABCD.
 
-## Item Checking and Adjustment on R
-* Sometimes, items have weird coding of responses (e.g. 1=yes;0=no;999=don't know;7=refuse to answer). Check weird coding and recode them as NA.
+## Item Checking and Adjustment in R
+* Sometimes, items have weird response coding (e.g. 1=yes;0=no;999=don't know;7=refuse to answer). Check weird coding and recode them as NA.
 ### Binary and ordinal variables
 * Check for low endorsement for binary and ordinal variables (<.5%) (## exclusion criteria 1: Endorsement < .5% in R)
   * Exclude if the item is binary
@@ -15,8 +15,8 @@
 * Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell (## exclusion criteria 2: contingency table with 0 in R)
   * All nested items followed by a prompt item are excluded because they make contingency cell of 0 with the prompt item
 ### Continuous variables
-Once moved to Mplus, factor analyses may not run if an item's variance is high which can happen with continuous variables with big ranges. Before adjusting variance, log-transforming highly skewed variables will lower the variance (log-transformation will pull in the extreme values toward the mean so outliers have less influence).
-* Check skewness of continuous items on R through 
+Once moved to Mplus, factor analyses may not run if an item's variance is high which can happen with continuous variables with big ranges. Before adjusting variance, log-transforming highly skewed variables will lower the variance (log-transformation will pull in the extreme values toward the mean so that outliers have less influence).
+* Check skewness of continuous items in R through 
   * Histogram
   * Double checking with skewness function 
 * Log transform skewed items
@@ -24,13 +24,13 @@ Once moved to Mplus, factor analyses may not run if an item's variance is high w
   * For variables of which the lowest value is 0, add 1 before log transformation because log(0) will cause error
 * For non-skewed items with high variance, adjust the variance (e.g., dividing by 100)
 
-## Checking Correlation and Doublets on R
+## Checking Correlation and Doublets in R
 Pairs of items with high correlation or high inter-item correlation can cause redundancy in factor analysis. We used _r_ > .9 and ICLUST scores > .85 as criterion for high correlation.
-* Check for correlation > .9 or < -.9 for every pair of items on R. For the identified pairs, retain a variable with more spread in response or greater representativeness.
+* Check for correlation > .9 or < -.9 for every pair of items in R. For the identified pairs, retain a variable with more spread in response or greater representativeness.
 * Run ICLUST to identify doublets (i.e., two redundant items forming cluster). For the identified pairs of doublets with ICLUST scores > .85, retain a variable with more spread in response or greater representativeness
 
 # Exploratory Structural Equation Modeling (ESEM)
-* Once you have the final list of items ready to go through the exploratory analysis, check scree plot on R to determine the number of factors that can be extracted from the final items by looking for the elbow (i.e. where the eigenvalues seem to level off. Select the factors to the left of the elbow) (## scree plot to check number of factors)
+* Once you have the final list of items ready to go through the exploratory analysis, check scree plot in R to determine the number of factors that can be extracted from the final items by looking for the elbow (i.e. where the eigenvalues seem to level off. Select the factors to the left of the elbow) (## scree plot to check number of factors)
 * Randomly select participants to run for ESEM analysis in R (# randomly select 9000 samples for ESEM)
 * Save as .dat for Mplus running
 * In Mplus, use [Environmental_Bifactor_ESEM.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_ESEM.inp) to run ESEM
@@ -41,7 +41,7 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 * In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor
   * General factor is defined by all items with standardized loadings ≥ 0.4. 
   * Specific factors are defined by items loaded on each specific factor by ≥ 0.4.
-* The main thing to look for in bifactor results are fit indices. If fit indices are poor, it means the model could have been misidentified. The easiest way to improve model fits is to look for modification index in Mplus. Adding mod(all) in the output syntax will give modification indices which are commands you can add in the model to improve fit indices. However, there needs to be justification for using modification index. We can allow some residuals to correlate given that some nuisance covariance might not have been caught in previous steps. However, letting enough number of correlated residuals will improve any model fit. In this regard, maximum of 2 residual correlation is acceptable given justification can be made. 
+* The main thing to look for in bifactor results are fit indices. If fit indices are poor, it means the model could have been misidentified. The easiest way to improve model fits is to look for modification index in Mplus. Adding mod(all) in the output syntax will give modification indices. Modification indices are commands (i.e., constraints) you can add in the model that will improve fit indices. How much these commands will improve model fit are given by values under M.I.. However, there needs to be justification for using modification index. We can allow some residuals to correlate given that some nuisance covariance might not have been caught in previous steps. However, letting enough number of correlated residuals will improve any model fit. In this regard, maximum of 2 residual correlation is acceptable given justification can be made. 
 * Model fit criteria
   * Chi-square ≥ .05
   * CFI ≥ .90
