@@ -12,10 +12,10 @@
 * R script used for data preparation can be found in [ABCDEnvironmentalStressDataPreprocessing.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/ABCDEnvironmentalStressDataPreprocessing.R)
 
 #### Binary and ordinal variables
-* Check for low endorsement for binary and ordinal variables (<.5%) (## exclusion criteria 1: Endorsement < .5% in R)
+* Check for low endorsement for binary and ordinal variables (<.5%) (## exclusion criteria 1: Endorsement < .5% in [ABCDEnvironmentalStressDataPreprocessing.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/ABCDEnvironmentalStressDataPreprocessing.R)
   * Exclude if the item is binary
   * If the item is ordinal, combine responses with low endorsement. Exclude if response is still low (<.5%)
-* Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell (## exclusion criteria 2: contingency table with 0 in R)
+* Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell (## exclusion criteria 2: contingency table with 0 in [ABCDEnvironmentalStressDataPreprocessing.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/ABCDEnvironmentalStressDataPreprocessing.R)
   * All nested items followed by a prompt item are excluded because they make contingency cell of 0 with the prompt item
 #### Continuous variables
 Once moved to Mplus, factor analyses may not run if an item's variance is high which can happen with continuous variables with big ranges. Before adjusting variance, log-transforming highly skewed variables will lower the variance (log-transformation will pull in the extreme values toward the mean so that outliers have less influence).
