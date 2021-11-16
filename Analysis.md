@@ -73,10 +73,7 @@ Pairs of items with high correlation or high inter-item correlation can cause re
   * _Note_ With large sample size, it is unlikely to achieve good fit for chi-square. TLI goes with CFI. So we only reported CFI, RMSEA, and SRMR in the paper.
 
 ## Structural Equation Modeling (SEM) with Brain Structures
-* In Mplus, use [Environmental_Bifactor_SEMAnalys33isVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness
-
-The scripts above analyzes associations between regional CT/GMV and environmental factors derived from a bifactor analysis controlling for the primary covariates (age, sex, race/ethnicity, MRI model). Details below.
-
+* In Mplus, use [Environmental_Bifactor_SEMAnalys33isVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness. The scripts above analyzes associations between regional CT/GMV and environmental factors derived from a bifactor analysis controlling for the primary covariates (age, sex, race/ethnicity, MRI model). Details below.
   * Load the subject data from the .dat file
   * Specifies variable names in the .dat file in the correct order
   * Specifies which variables will be used in the analyses
@@ -90,10 +87,7 @@ The scripts above analyzes associations between regional CT/GMV and environmenta
   * Runs SEM models for regional CT/GMV according to the following formula: regional CT/GMV = age + sex + race/ethnicity + MRI model + average CT/total GMV + general environmental stressor + family dynamics + interpersonal support + neighborhood deprivation + urbanicity
 
 ## Structural Equation Modeling (SEM) with Psychopathology factors
-* In Mplus, use [Environmental_Bifactor_SEM_with_PsychBifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEM_with_PsychBifactor.inp) to run SEM with Psychopathology factors
-
-The scripts above analyzes associations between environmental stress factors and psychopathology factors derived from bifactor analyses. Details below.
-
+* In Mplus, use [Environmental_Bifactor_SEM_with_PsychBifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEM_with_PsychBifactor.inp) to run SEM with Psychopathology factors. The scripts above analyzes associations between environmental stress factors and psychopathology factors derived from bifactor analyses. Details below.
   * Load the subject data from the .dat file
   * Specifies variable names in the .dat file in the correct order
   * Specifies which variables will be used in the analyses
