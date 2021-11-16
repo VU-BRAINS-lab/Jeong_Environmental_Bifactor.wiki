@@ -1,20 +1,20 @@
-#### Item Selection and Adjustment
-##  Item Selection
+## Item Selection and Adjustment
+###  Item Selection
 * There is a vast number of questionnaires available on the ABCD datasets related to stressors. We first narrowed down the questionnaires based on the review paper (Hoffman, E. A., Clark, D. B., Orendain, N., Hudziak, J., Squeglia, L. M., & Dowling, G. J. (2019). Stress exposures, neurodevelopment and health measures in the ABCD study. _Neurobiology of stress_) and added as needed by going through all questionnaires.
 * Once a list of questionnaires is prepared, check the number of responses through DEAP (https://deap.nimhda.org/) to see if questionnaires have dataset for roughly the full sample. Better to check at the questionnaire level, rather than at the item level because the number of responses are roughly same for items within one questionnaire
   * When the same measure was administered to both parents and children, parental responses were selected
   * When only the subset of participants responded, the measure was excluded
 * Extract the dataset from the ABCD.
 
-## Item Checking and Adjustment in R
+### Item Checking and Adjustment in R
 * Sometimes, items have weird response coding (e.g. 1=yes;0=no;999=don't know;7=refuse to answer). Check weird coding and recode them as NA.
-### Binary and ordinal variables
+#### Binary and ordinal variables
 * Check for low endorsement for binary and ordinal variables (<.5%) (## exclusion criteria 1: Endorsement < .5% in R)
   * Exclude if the item is binary
   * If the item is ordinal, combine responses with low endorsement. Exclude if response is still low (<.5%)
 * Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell (## exclusion criteria 2: contingency table with 0 in R)
   * All nested items followed by a prompt item are excluded because they make contingency cell of 0 with the prompt item
-### Continuous variables
+#### Continuous variables
 Once moved to Mplus, factor analyses may not run if an item's variance is high which can happen with continuous variables with big ranges. Before adjusting variance, log-transforming highly skewed variables will lower the variance (log-transformation will pull in the extreme values toward the mean so that outliers have less influence).
 * Check skewness of continuous items in R through 
   * Histogram
@@ -24,12 +24,12 @@ Once moved to Mplus, factor analyses may not run if an item's variance is high w
   * For variables of which the lowest value is 0, add 1 before log transformation because log(0) will cause error
 * For non-skewed items with high variance, adjust the variance (e.g., dividing by 100)
 
-## Checking Correlation and Doublets in R
+### Checking Correlation and Doublets in R
 Pairs of items with high correlation or high inter-item correlation can cause redundancy in factor analysis. We used _r_ > .9 and ICLUST scores > .85 as criterion for high correlation.
 * Check for correlation > .9 or < -.9 for every pair of items in R. For the identified pairs, retain a variable with more spread in response or greater representativeness.
 * Run ICLUST to identify doublets (i.e., two redundant items forming cluster). For the identified pairs of doublets with ICLUST scores > .85, retain a variable with more spread in response or greater representativeness
 
-# Exploratory Structural Equation Modeling (ESEM)
+## Exploratory Structural Equation Modeling (ESEM)
 * Once you have the final list of items ready to go through the exploratory analysis, check scree plot in R to determine the number of factors that can be extracted from the final items by looking for the elbow (i.e. where the eigenvalues seem to level off. Select the factors to the left of the elbow) (## scree plot to check number of factors)
 * Randomly select participants to run for ESEM analysis in R (# randomly select 9000 samples for ESEM)
 * Save as .dat for Mplus running
@@ -37,7 +37,7 @@ Pairs of items with high correlation or high inter-item correlation can cause re
   * In the command, "Model: f1-f4", you can change the number of factors as obtained from the scree plot. (e.g., f1-f2, f1-f3)
 * In the output, under STANDARDIZED MODEL RESULTS, standardized loadings of all items on each factor are available. Variables with a loading of ≥ ± 0.4 are retained for confirmatory bifactor analysis. If a variable loaded onto multiple factors with a loading ≥ 0.40, then the variable is assigned to a factor with higher loading.
 
-# Bifactor Modeling 
+## Bifactor Modeling 
 * In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor
   * General factor is defined by all items with standardized loadings ≥ 0.4. 
   * Specific factors are defined by items loaded on each specific factor by ≥ 0.4.
@@ -50,7 +50,7 @@ Pairs of items with high correlation or high inter-item correlation can cause re
   * SRMR ≤ .08
   * _Note_ With large sample size, it is unlikely to achieve good fit for chi-square. TLI goes with CFI. So we only reported CFI, RMSEA, and SRMR in the paper.
 
-# Structural Equation Modeling (SEM) with Brain Structures
+## Structural Equation Modeling (SEM) with Brain Structures
 * In Mplus, use [Environmental_Bifactor_SEMAnalys33isVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness
 
 The scripts above analyzes associations between regional CT/GMV and environmental factors derived from a bifactor analysis controlling for the primary covariates (age, sex, race/ethnicity, MRI model). Details below.
@@ -67,6 +67,6 @@ The scripts above analyzes associations between regional CT/GMV and environmenta
   * Runs a bifactor analysis with environmental stressor variables
   * Runs SEM models for regional CT/GMV according to the following formula: regional CT/GMV = age + sex + race/ethnicity + MRI model + average CT/total GMV + general environmental stressor + family dynamics + interpersonal support + neighborhood deprivation + urbanicity
 
-# Structural Equation Modeling (SEM) with Psychopathology factors
+## Structural Equation Modeling (SEM) with Psychopathology factors
 * In Mplus, use [Environmental_Bifactor_SEM_with_PsychBifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEM_with_PsychBifactor.inp) to run SEM with Psychopathology factors
 
