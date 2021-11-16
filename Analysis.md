@@ -52,6 +52,20 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 
 # Structural Equation Modeling (SEM) with Brain Structures
 * In Mplus, use [Environmental_Bifactor_SEMAnalys33isVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness
+The scripts above analyzes associations between regional CT/GMV and environmental factors derived from a bifactor analysis controlling for the primary covariates (age, sex, race/ethnicity, MRI model). Details below.
+
+* Load the subject data from the .dat file
+* Specifies variable names in the .dat file in the correct order
+* Specifies which variables will be used in the analyses
+* Specifies which variables are categorical
+* Specifies notation for missing variables
+* Applies post-stratification weights to account for the stratification of the sample in data collection sites
+* Specifies ID variable
+* Accounts for clustering within families
+* Specifies the analysis estimator, iterations, and type
+* Runs a bifactor analysis with environmental stressor variables
+* Runs SEM models for regional CT/GMV according to the following formula: regional CT/GMV = age + sex + race/ethnicity + MRI model + average CT/total GMV + general environmental stressor + family dynamics + interpersonal support + neighborhood deprivation + urbanicity
 
 # Structural Equation Modeling (SEM) with Psychopathology factors
 * In Mplus, use [Environmental_Bifactor_SEM_with_PsychBifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEM_with_PsychBifactor.inp) to run SEM with Psychopathology factors
+
