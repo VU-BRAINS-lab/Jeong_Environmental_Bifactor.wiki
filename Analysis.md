@@ -1,4 +1,4 @@
-# Item Selection and Adjustment
+#### Item Selection and Adjustment
 ##  Item Selection
 * There is a vast number of questionnaires available on the ABCD datasets related to stressors. We first narrowed down the questionnaires based on the review paper (Hoffman, E. A., Clark, D. B., Orendain, N., Hudziak, J., Squeglia, L. M., & Dowling, G. J. (2019). Stress exposures, neurodevelopment and health measures in the ABCD study. _Neurobiology of stress_) and added as needed by going through all questionnaires.
 * Once a list of questionnaires is prepared, check the number of responses through DEAP (https://deap.nimhda.org/) to see if questionnaires have dataset for roughly the full sample. Better to check at the questionnaire level, rather than at the item level because the number of responses are roughly same for items within one questionnaire
