@@ -52,6 +52,7 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 
 # Structural Equation Modeling (SEM) with Brain Structures
 * In Mplus, use [Environmental_Bifactor_SEMAnalys33isVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness
+
 The scripts above analyzes associations between regional CT/GMV and environmental factors derived from a bifactor analysis controlling for the primary covariates (age, sex, race/ethnicity, MRI model). Details below.
 
   * Load the subject data from the .dat file
