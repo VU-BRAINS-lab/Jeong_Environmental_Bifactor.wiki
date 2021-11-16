@@ -5,8 +5,10 @@
   * When the same measure was administered to both parents and children, parental responses were selected
   * When only the subset of participants responded, the measure was excluded
 * Extract the dataset from the ABCD.
+* The final list of variables went through adjustment can be found in [Variable List.xlsx] (https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/Variable%20List.xlsx)
 
 ### Item Checking and Adjustment in R
+* R script used for data preparation can be found in [ABCDEnvironmentalStressDataPreprocessing.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/ABCDEnvironmentalStressDataPreprocessing.R)
 * Sometimes, items have weird response coding (e.g. 1=yes;0=no;999=don't know;7=refuse to answer). Check weird coding and recode them as NA.
 #### Binary and ordinal variables
 * Check for low endorsement for binary and ordinal variables (<.5%) (## exclusion criteria 1: Endorsement < .5% in R)
