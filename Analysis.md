@@ -69,11 +69,7 @@ Pairs of items with high correlation or high inter-item correlation can cause re
   * Specify residual correlation
     * The main thing to look for in bifactor results are fit indices. If fit indices are poor, it means the model could have been misidentified. Adding mod(all) in the output syntax will give modification indices which are commands (i.e., constraints) that can be added in the model to improve fit indices. How much these commands will improve fits are given by M.I. in the output. However, there needs to be justification for applying these constraints. Maximum of 2 residual correlation is acceptable given that some nuisance covariance between items might not have been caught in previous steps.
 * Model fit criteria
-  * Chi-square ≥ .05
-  * CFI ≥ .90
-  * TLI ≥ .90
-  * RMSEA ≤ .06
-  * SRMR ≤ .08
+  * Chi-square ≥ .05, CFI ≥ .90, TLI ≥ .90, RMSEA ≤ .06, SRMR ≤ .08
   * _Note_ With large sample size, it is unlikely to achieve good fit for chi-square. TLI goes with CFI. So we only reported CFI, RMSEA, and SRMR in the paper.
 
 ## Structural Equation Modeling (SEM) with Brain Structures
