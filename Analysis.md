@@ -70,3 +70,16 @@ The scripts above analyzes associations between regional CT/GMV and environmenta
 ## Structural Equation Modeling (SEM) with Psychopathology factors
 * In Mplus, use [Environmental_Bifactor_SEM_with_PsychBifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEM_with_PsychBifactor.inp) to run SEM with Psychopathology factors
 
+The scripts above analyzes associations between environmental stress factors and psychopathology factors derived from bifactor analyses. Details below.
+
+  * Load the subject data from the .dat file
+  * Specifies variable names in the .dat file in the correct order
+  * Specifies which variables will be used in the analyses
+  * Specifies which variables are categorical
+  * Specifies notation for missing variables
+  * Applies post-stratification weights to account for the stratification of the sample in data collection sites
+  * Specifies ID variable
+  * Accounts for clustering within families
+  * Specifies the analysis estimator, iterations, and type
+  * Runs a bifactor analysis with environmental stressor variables
+  * Runs SEM models according to the following formula: psychopathology factor = general environmental stressor + family dynamics + interpersonal support + neighborhood deprivation + urbanicity
