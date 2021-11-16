@@ -12,16 +12,16 @@
 R script used for data preparation can be found in [ABCDEnvironmentalStressDataPreprocessing.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/ABCDEnvironmentalStressDataPreprocessing.R)
 
 #### Binary and ordinal variables
-* Check for low endorsement for binary and ordinal variables (<.5%) (## exclusion criteria 1: Endorsement < .5% in [ABCDEnvironmentalStressDataPreprocessing.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/ABCDEnvironmentalStressDataPreprocessing.R)
+* Check for low endorsement for binary and ordinal variables (<.5%)
   * Exclude if the item is binary
   * If the item is ordinal, combine responses with low endorsement. Exclude if response is still low (<.5%)
-* Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell (## exclusion criteria 2: contingency table with 0 in [ABCDEnvironmentalStressDataPreprocessing.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/ABCDEnvironmentalStressDataPreprocessing.R)
+* Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell
   * All nested items followed by a prompt item are excluded because they make contingency cell of 0 with the prompt item
 #### Continuous variables
-Once moved to Mplus, factor analyses may not run if an item's variance is high which can happen with continuous variables with big ranges. Before adjusting variance, log-transforming highly skewed variables will lower the variance (log-transformation will pull in the extreme values toward the mean so that outliers have less influence).
+Once moved to Mplus, factor analyses may not run if an item's variance is high which can happen with continuous variables with big ranges. Before adjusting variance, log-transforming highly skewed variables will lower the variance by pulling in the extreme values toward the mean so that outliers have less influence.
 * Check skewness of continuous items in R through 
   * Histogram
-  * Double checking with skewness function 
+  * Double checking with skewness function
 * Log transform skewed items
   * For negatively skewed items, need to reverse the score first before log transformation. Without reversing, log-transformation will pull in the mode toward the intermediate values without affecting the outliers, thereby worsening skew. Make a note on these items because the direction will be changed for interpretation in the factor analysis.
   * For variables of which the lowest value is 0, add 1 before log transformation because log(0) will cause error
@@ -33,18 +33,41 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 * Run ICLUST to identify doublets (i.e., two redundant items forming cluster). For the identified pairs of doublets with ICLUST scores > .85, retain a variable with more spread in response or greater representativeness
 
 ## Exploratory Structural Equation Modeling (ESEM)
-* Once you have the final list of items ready to go through the exploratory analysis, check scree plot in R to determine the number of factors that can be extracted from the final items by looking for the elbow (i.e. where the eigenvalues seem to level off. Select the factors to the left of the elbow) (## scree plot to check number of factors)
-* Randomly select participants to run for ESEM analysis in R (# randomly select 9000 samples for ESEM)
+* Once you have the final list of items ready to go through the exploratory analysis, check scree plot in R to determine the number of factors that can be extracted from the final items by looking for the elbow (i.e. where the eigenvalues seem to level off. Select the factors to the left of the elbow)
+* Randomly select participants (e.g. 9000) to run for ESEM analysis in R
 * Save as .dat for Mplus running
-* In Mplus, use [Environmental_Bifactor_ESEM.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_ESEM.inp) to run ESEM
-  * In the command, "Model: f1-f4", you can change the number of factors as obtained from the scree plot. (e.g., f1-f2, f1-f3)
-* In the output, under STANDARDIZED MODEL RESULTS, standardized loadings of all items on each factor are available. Variables with a loading of ≥ ± 0.4 are retained for confirmatory bifactor analysis. If a variable loaded onto multiple factors with a loading ≥ 0.40, then the variable is assigned to a factor with higher loading.
+* In Mplus, use [Environmental_Bifactor_ESEM.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_ESEM.inp) to run ESEM. Details below.
+  * Load the subject data from the .dat file
+  * Specifies variable names in the .dat file in the correct order
+  * Specifies which variables will be used in the analyses
+  * Specifies which variables are categorical
+  * Specifies notation for missing variables
+  * Applies post-stratification weights to account for the stratification of the sample in data collection sites
+  * Specifies ID variable
+  * Accounts for clustering within families
+  * Specifies the analysis estimator, iterations, and type
+  * Specifies rotation as OBLIMIN
+  * Runs ESEM with environmental stressor variables
+    * In the command, "Model: f1-f4", can change the number of factors as obtained from the scree plot. (e.g., f1-f2, f1-f3)
+* In the output, under STANDARDIZED MODEL RESULTS, standardized loadings of all items on each factor are available. Variables with a loading of ≥ ± 0.4 are retained for confirmatory bifactor analysis. If a variable loaded onto multiple factors with a loading ≥ 0.40, then that variable is assigned to a factor with higher loading.
 
 ## Bifactor Modeling 
-* In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor
-  * General factor is defined by all items with standardized loadings ≥ 0.4. 
-  * Specific factors are defined by items loaded on each specific factor by ≥ 0.4.
-* The main thing to look for in bifactor results are fit indices. If fit indices are poor, it means the model could have been misidentified. The easiest way to improve model fits is to look for modification index in Mplus. Adding mod(all) in the output syntax will give modification indices. Modification indices are commands (i.e., constraints) you can add in the model that will improve fit indices. How much these commands will improve model fit are given by values under M.I.. However, there needs to be justification for using modification index. We can allow some residuals to correlate given that some nuisance covariance might not have been caught in previous steps. However, letting enough number of correlated residuals will improve any model fit. In this regard, maximum of 2 residual correlation is acceptable given justification can be made. 
+* In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor. Details below. 
+  * Load the subject data from the .dat file
+  * Specifies variable names in the .dat file in the correct order
+  * Specifies which variables will be used in the analyses
+  * Specifies which variables are categorical
+  * Specifies notation for missing variables
+  * Applies post-stratification weights to account for the stratification of the sample in data collection sites
+  * Specifies ID variable
+  * Accounts for clustering within families
+  * Specifies the analysis estimator, iterations, and type
+  * Runs bifactor with environmental stressor variables
+    * General factor is defined by all items with standardized loadings ≥ 0.4 obtained from ESEM 
+    * Specific factors are defined by items loaded on each specific factor by ≥ 0.4
+    * Set all factors to be orthogonal to each other
+  * Specify residual correlation
+    * The main thing to look for in bifactor results are fit indices. If fit indices are poor, it means the model could have been misidentified. Adding mod(all) in the output syntax will give modification indices which are commands (i.e., constraints) that can be added in the model to improve fit indices. How much these commands will improve fits are given by M.I. in the output. However, there needs to be justification for applying these constraints. Maximum of 2 residual correlation is acceptable given that some nuisance covariance between items might not have been caught in previous steps.
 * Model fit criteria
   * Chi-square ≥ .05
   * CFI ≥ .90
