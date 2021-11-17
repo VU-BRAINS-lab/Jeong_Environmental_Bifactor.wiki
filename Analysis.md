@@ -9,7 +9,7 @@
 * The final list of variables went through adjustment can be found in [Variable List.xlsx](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/Variable%20List.xlsx)
 
 ### Item Checking and Adjustment in R
-R script used for data preparation can be found in [ABCDEnvironmentalStressDataPreprocessing.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/ABCDEnvironmentalStressDataPreprocessing.R)
+R script used for data preprocessing can be found in [ABCDEnvironmentalStressDataPreprocessing.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/ABCDEnvironmentalStressDataPreprocessing.R)
 
 #### Binary and ordinal variables
 * Check for low endorsement for binary and ordinal variables (<.5%)
