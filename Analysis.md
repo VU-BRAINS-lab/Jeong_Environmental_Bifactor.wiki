@@ -100,4 +100,4 @@ Pairs of items with high correlation or high inter-item correlation can cause re
   * Specifies the analysis estimator, iterations, and type
   * Runs a bifactor analysis with environmental stressor variables
   * Runs SEM models according to the following formula: psychopathology factor = general environmental stressor + family dynamics + interpersonal support + neighborhood deprivation + urbanicity
-* Use R scrip [FDR_Regression.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Regression.R) to run FDR to correct for multiple tests
+* Use R script [FDR_Regression.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Regression.R) to run FDR to correct for multiple tests
