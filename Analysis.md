@@ -85,7 +85,7 @@ Pairs of items with high correlation or high inter-item correlation can cause re
   * Specifies the analysis estimator, iterations, and type
   * Runs a bifactor analysis with environmental stressor variables
   * Runs SEM models for regional CT/GMV according to the following formula: regional CT/GMV = age + sex + race/ethnicity + MRI model + average CT/total GMV + general environmental stressor + family dynamics + interpersonal support + neighborhood deprivation + urbanicity
-* Use R scripts [FDR_Desikan_Bifactor_Volume.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Desikan_Bifactor_Volume.R),[FDR_Desikan_Bifactor_CT.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Desikan_Bifactor_CT.R) to run FDR to correct for multiple tests
+* Use R scripts [FDR_Desikan_Bifactor_Volume.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Desikan_Bifactor_Volume.R), [FDR_Desikan_Bifactor_CT.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Desikan_Bifactor_CT.R) to run FDR to correct for multiple tests
 
 ## Structural Equation Modeling (SEM) with Psychopathology factors
 * In Mplus, use [Environmental_Bifactor_SEM_with_PsychBifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEM_with_PsychBifactor.inp) to run SEM with Psychopathology factors. The scripts above analyzes associations between environmental stress factors and psychopathology factors derived from bifactor analyses. Details below.
