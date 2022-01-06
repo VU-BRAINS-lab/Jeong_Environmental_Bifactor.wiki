@@ -5,7 +5,7 @@
   * When the same measure was administered to both parents and children, parental responses were selected
   * When only the subset of participants responded, the measure was excluded
 * Extract the dataset from the ABCD.
-* Sometimes, items have weird response coding (e.g. 1=yes;0=no;999=don't know;7=refuse to answer). Check weird coding and recode them as NA.
+* Sometimes, items have weird response coding (e.g. Has ANY blood relative of your child ever attempted or committed suicide?1=yes;0=no;**999=don't know;7=refuse to answer**, If your child wanted to get some cigarettes, how easy would it be for her/him to get some? 0 = Very hard; 1 = Sort of hard; 2 = Sort of easy; 3 = Very easy; **4 = Don't know**). Check weird coding and recode them as NA.
 * The final list of variables went through adjustment can be found in [Variable List.xlsx](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/Variable%20List.xlsx)
 
 ### Item Checking and Adjustment in R
