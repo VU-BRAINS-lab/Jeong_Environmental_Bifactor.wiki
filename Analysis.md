@@ -52,7 +52,7 @@ Pairs of items with high correlation or high inter-item correlation can cause re
 * In the output, under STANDARDIZED MODEL RESULTS, standardized loadings of all items on each factor are available. Variables with a loading of ≥ ± 0.4 are retained for confirmatory bifactor analysis. If a variable loaded onto multiple factors with a loading ≥ 0.40, then that variable is assigned to a factor with higher loading.
 
 ## Bifactor Modeling 
-* In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor. Details below. 
+* In Mplus, use [Environmental_Bifactor.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor.inp) to run Bifactor Modeling. Details below. 
   * Load the subject data from the .dat file
   * Specifies variable names in the .dat file in the correct order
   * Specifies which variables will be used in the analyses
@@ -72,8 +72,24 @@ Pairs of items with high correlation or high inter-item correlation can cause re
   * Chi-square ≥ .05, CFI ≥ .90, TLI ≥ .90, RMSEA ≤ .06, SRMR ≤ .08
   * _Note_ With large sample size, it is unlikely to achieve good fit for chi-square. TLI goes with CFI. So we only reported CFI, RMSEA, and SRMR in the paper.
 
-## Structural Equation Modeling (SEM) with Brain Structures
-* In Mplus, use [Environmental_Bifactor_SEMAnalysisVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to run SEM with GMV and Cortical Thickness. The scripts above analyzes associations between regional CT/GMV and environmental factors derived from a bifactor analysis controlling for the primary covariates (age, sex, race/ethnicity, MRI model). Details below.
+## Second-Order Modeling 
+* In Mplus, use [Environmental_SecondOrder.inp](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/Environmental_SecondOrder.inp) to run Second-Order Modeling. Details below. 
+  * Load the subject data from the .dat file
+  * Specifies variable names in the .dat file in the correct order
+  * Specifies which variables will be used in the analyses
+  * Specifies which variables are categorical
+  * Specifies notation for missing variables
+  * Applies post-stratification weights to account for the stratification of the sample in data collection sites
+  * Specifies ID variable
+  * Accounts for clustering within families
+  * Specifies the analysis estimator, iterations, and type
+  * Runs bifactor with environmental stressor variables
+    * Specific factors are defined by items loaded on each specific factor by ≥ 0.4
+    * General factor is defined by the common variance across the subfactors
+  * Specify residual correlation
+
+## Structural Equation Modeling (SEM) with Brain Structures and Environmental Stressors obtained through Bifactor Modeling
+* In Mplus, use [Environmental_Bifactor_SEMAnalysisVol.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol.inp), [Environmental_Bifactor_SEMAnalysisCT.inp](https://github.com/VU-BRAINS-lab/ABCD_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT.inp) to test associations between regional CT/GMV and environmental factors derived from a bifactor model controlling for the primary covariates (age, sex, race/ethnicity, MRI model). Details below.
   * Load the subject data from the .dat file
   * Specifies variable names in the .dat file in the correct order
   * Specifies which variables will be used in the analyses
@@ -84,6 +100,21 @@ Pairs of items with high correlation or high inter-item correlation can cause re
   * Accounts for clustering within families
   * Specifies the analysis estimator, iterations, and type
   * Runs a bifactor analysis with environmental stressor variables
+  * Runs SEM models for regional CT/GMV according to the following formula: regional CT/GMV = age + sex + race/ethnicity + MRI model + average CT/total GMV + general environmental stressor + family dynamics + interpersonal support + neighborhood deprivation + urbanicity
+* Use R scripts [FDR_Desikan_Bifactor_Volume.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Desikan_Bifactor_Volume.R), [FDR_Desikan_Bifactor_CT.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Desikan_Bifactor_CT.R) to run FDR to correct for multiple tests
+
+## Structural Equation Modeling (SEM) with Brain Structures and Environmental Stressors obtained through Second-Order Modeling
+* In Mplus, use [Environmental_Bifactor_SEMAnalysisVol_SecondOrder_General.inp](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol_SecondOrder_General.inp), [Environmental_Bifactor_SEMAnalysisCT_SecondOrder_General.inp](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT_SecondOrder_General.inp) to test associations between regional CT/GMV and general environmental stressor derived from a second-order model controlling for the primary covariates (age, sex, race/ethnicity, MRI model). Use [Environmental_Bifactor_SEMAnalysisVol_SecondOrder_Subfactors.inp](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisVol_SecondOrder_Subfactors.inp), [Environmental_Bifactor_SEMAnalysisCT_SecondOrder_Subfactors.inp](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/Environmental_Bifactor_SEMAnalysisCT_SecondOrder_Subfactors.inp) to test associations between regional CT/GMV and specific environmental stressors derived from a second-order model controlling for the primary covariates (age, sex, race/ethnicity, MRI model). Details below.
+  * Load the subject data from the .dat file
+  * Specifies variable names in the .dat file in the correct order
+  * Specifies which variables will be used in the analyses
+  * Specifies which variables are categorical
+  * Specifies notation for missing variables
+  * Applies post-stratification weights to account for the stratification of the sample in data collection sites
+  * Specifies ID variable
+  * Accounts for clustering within families
+  * Specifies the analysis estimator, iterations, and type
+  * Runs a second-order analysis with environmental stressor variables
   * Runs SEM models for regional CT/GMV according to the following formula: regional CT/GMV = age + sex + race/ethnicity + MRI model + average CT/total GMV + general environmental stressor + family dynamics + interpersonal support + neighborhood deprivation + urbanicity
 * Use R scripts [FDR_Desikan_Bifactor_Volume.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Desikan_Bifactor_Volume.R), [FDR_Desikan_Bifactor_CT.R](https://github.com/VU-BRAINS-lab/Jeong_Environmental_Bifactor/blob/main/FDR_Desikan_Bifactor_CT.R) to run FDR to correct for multiple tests
 
