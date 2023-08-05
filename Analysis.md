@@ -15,7 +15,7 @@ R script used for data preprocessing can be found in [ABCDEnvironmentalStressDat
 * Check for low endorsement for binary and ordinal variables (<.5%)
   * Exclude if the item is binary
   * If the item is ordinal, combine responses with low endorsement. Exclude if response is still low (<.5%)
-* Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychromic correlations with other items. Exclude items causing the 0 cell
+* Make contingency table for all pairs of binary and ordinal variables and check for cell with 0. If the cell contains 0, it will not be possible to estimate polychoric correlations with other items. Exclude items causing the 0 cell
   * All nested items followed by a prompt item are excluded because they make contingency cell of 0 with the prompt item
 #### Continuous variables
 Once moved to Mplus, factor analyses may not run if an item's variance is high which can happen with continuous variables with big ranges. Before adjusting variance, log-transforming highly skewed variables will lower the variance by pulling in the extreme values toward the mean so that outliers have less influence.
